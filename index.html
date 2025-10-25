@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anytime Reset & Resilience Toolkit</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto p-4 flex justify-between items-center max-w-4xl">
+            <h1 class="text-xl font-bold text-teal-600 cursor-pointer" onclick="navigateTo('home')">
+                Anytime Reset & Resilience
+            </h1>
+            <nav>
+                <button onclick="navigateTo('home')" class="text-sm font-medium text-gray-500 hover:text-teal-600 transition duration-150 mr-4">Home</button>
+                <!-- This button is now dynamic: it either opens the form or starts the journey -->
+                <button id="start-journey-button" onclick="handleStartJourney()" class="text-sm font-medium text-teal-600 hover:text-teal-800 transition duration-150">Start Journey</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Loading Spinner (Visible while fetching data) -->
+    <div id="loading-overlay" class="fixed inset-0 bg-white bg-opacity-80 flex items-center justify-center z-50">
+        <div class="flex flex-col items-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-teal-500"></div>
+            <p class="mt-4 text-teal-700 font-semibold">Loading Resilience Journey...</p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto p-4 md:p-8 max-w-4xl">
+        
+        <!-- Home Page View -->
+        <div id="home-view">
+            
+            <!-- Hero Section -->
+            <section class="text-center py-12 md:py-20 bg-white rounded-xl shadow-lg mb-12 relative overflow-hidden">
+                <!-- Image for Hero Section -->
+                <img 
+                    src="https://placehold.co/800x250/2dd4c2/ffffff?text=Cultivating+Inner+Calm" 
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x250/2dd4c2/ffffff?text=Cultivating+Inner+Calm'"
+                    alt="Abstract image representing peace and inner calm"
+                    class="w-full h-40 md:h-64 object-cover mb-6 rounded-t-xl"
+                >
+                <div class="p-4">
+                    <h2 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-4">
+                        The Silent Epidemic
+                    </h2>
+                    <h3 class="text-xl md:text-2xl text-teal-600 font-semibold mb-6">
+                        Cultivate Calm, Clarity, and Resilience.
+                    </h3>
+                    <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+                        Stress is the universal challenge of our modern world. Our <b>Anytime Reset & Resilience Toolkit</b> provides simple, science-backed habits to help you navigate stress in any situation and reclaim your well-being.
+                    </p>
+                    <button onclick="handleStartJourney()" class="inline-block bg-teal-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-teal-700 transition duration-300 transform hover:scale-105">
+                        Start Your 7-Day Journey Today
+                    </button>
+                    <p id="user-greeting" class="mt-4 text-xl font-semibold text-gray-700 hidden"></p>
+                </div>
+            </section>
+
+            <!-- Who Needs the Reset Toolkit? -->
+            <section class="my-12 md:my-16">
+                <h2 class="text-3xl font-bold mb-8 section-title text-gray-800">Who Needs the Reset Toolkit?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Card 1: Students -->
+                    <div class="bg-teal-50 p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                        <img 
+                            src="https://placehold.co/300x150/f0f9ff/0e7490?text=Students+Studying" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x150/f0f9ff/0e7490?text=Students+Studying'"
+                            alt="Student looking stressed over textbooks"
+                            class="w-full h-24 object-cover rounded-lg mb-4"
+                        >
+                        <h3 class="text-xl font-semibold text-teal-700 mb-2">
+                            Students
+                        </h3>
+                        <p class="text-gray-600 text-sm">
+                            <b>Problem:</b> Exam anxiety, overwhelming coursework, and pressure to perform.
+                            <br><b>Usefulness:</b> Learn powerful breathing techniques to calm nerves before tests and improve focus for studying.
+                        </p>
+                    </div>
+                    
+                    <!-- Card 2: Professionals -->
+                    <div class="bg-teal-50 p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                         <img 
+                            src="https://placehold.co/300x150/f0f9ff/0e7490?text=Professional+Working" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x150/f0f9ff/0e7490?text=Professional+Working'"
+                            alt="Busy professional at a desk with two monitors"
+                            class="w-full h-24 object-cover rounded-lg mb-4"
+                        >
+                        <h3 class="text-xl font-semibold text-teal-700 mb-2">
+                            Professionals
+                        </h3>
+                        <p class="text-gray-600 text-sm">
+                            <b>Problem:</b> Tight deadlines, demanding workloads, and difficulty finding work-life balance.
+                            <br><b>Usefulness:</b> Implement micro-resets and boundaries to prevent burnout and maintain steady energy throughout the workday.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Parents -->
+                    <div class="bg-teal-50 p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                         <img 
+                            src="https://placehold.co/300x150/f0f9ff/0e7490?text=Parent+with+Child" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x150/f0f9ff/0e7490?text=Parent+with+Child'"
+                            alt="Tired parent cuddling a child"
+                            class="w-full h-24 object-cover rounded-lg mb-4"
+                        >
+                        <h3 class="text-xl font-semibold text-teal-700 mb-2">
+                            Parents
+                        </h3>
+                        <p class="text-gray-600 text-sm">
+                            <b>Problem:</b> Juggling childcare, household responsibilities, and financial strain leading to lack of sleep.
+                            <br><b>Usefulness:</b> Discover quick movement breaks and effective evening routines to release tension and improve sleep quality despite a busy schedule.
+                        </p>
+                    </div>
+
+                    <!-- Card 4: Anyone Seeking Calm -->
+                    <div class="bg-teal-50 p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                         <img 
+                            src="https://placehold.co/300x150/f0f9ff/0e7490?text=Person+Meditating" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x150/f0f9ff/0e7490?text=Person+Meditating'"
+                            alt="A serene person meditating outdoors"
+                            class="w-full h-24 object-cover rounded-lg mb-4"
+                        >
+                        <h3 class="text-xl font-semibold text-teal-700 mb-2">
+                            Anyone Seeking Calm
+                        </h3>
+                        <p class="text-gray-600 text-sm">
+                            <b>Problem:</b> General anxiety, social comparison, and difficulty focusing on the present.
+                            <br><b>Usefulness:</b> The toolkit offers universal habits like gratitude journaling and mindful walking to rewire the brain for optimism and lasting resilience.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- Real-Life Stories Section -->
+            <section class="my-12 md:my-16">
+                <h2 class="text-3xl font-bold mb-8 section-title text-gray-800">Real-Life Stories: Finding Calm</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Story 1: Alex (Mindful Breathing) -->
+                    <div class="story-card bg-white p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                         <img 
+                            src="https://placehold.co/100x100/ecfdf5/065f46?text=Focus" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/100x100/ecfdf5/065f46?text=Focus'"
+                            alt="A person focusing intensely"
+                            class="w-12 h-12 object-cover rounded-full mb-4 mx-auto"
+                        >
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Alex: Overcoming Deadlines</h3>
+                        <p class="text-gray-500 italic mb-3 text-sm">Mindful Breathing</p>
+                        <p class="text-gray-600">Before: Overwhelmed by work deadlines. After: Incorporating mindful breathing, he feels more <b>focused</b> and significantly less <b>anxious</b>.</p>
+                    </div>
+
+                    <!-- Story 2: Sophia (Gratitude Journaling) -->
+                    <div class="story-card bg-white p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                        <img 
+                            src="https://placehold.co/100x100/ecfdf5/065f46?text=Confidence" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/100x100/ecfdf5/065f46?text=Confidence'"
+                            alt="A confident person smiling"
+                            class="w-12 h-12 object-cover rounded-full mb-4 mx-auto"
+                        >
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Sophia: Building Confidence</h3>
+                        <p class="text-gray-500 italic mb-3 text-sm">Gratitude Journaling</p>
+                        <p class="text-gray-600">Before: Struggling with social anxiety. After: Practicing gratitude journaling, she has increased her <b>self-esteem</b> and is more <b>confident</b>.</p>
+                    </div>
+
+                    <!-- Story 3: Maria (Movement Breaks) -->
+                    <div class="story-card bg-white p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                        <img 
+                            src="https://placehold.co/100x100/ecfdf5/065f46?text=Energy" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/100x100/ecfdf5/065f46?text=Energy'"
+                            alt="A person stretching energetically"
+                            class="w-12 h-12 object-cover rounded-full mb-4 mx-auto"
+                        >
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Maria: Balancing Family</h3>
+                        <p class="text-gray-500 italic mb-3 text-sm">Regular Movement</p>
+                        <p class="text-gray-600">Before: Exhausted from balancing work and family. After: Taking regular movement breaks, she experiences increased <b>energy</b> and reduced muscle tension.</p>
+                    </div>
+
+                    <!-- Story 4: Daniel (Evening Relaxation) -->
+                    <div class="story-card bg-white p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                         <img 
+                            src="https://placehold.co/100x100/ecfdf5/065f46?text=Sleep" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/100x100/ecfdf5/065f46?text=Sleep'"
+                            alt="A serene image of a sleeping person"
+                            class="w-12 h-12 object-cover rounded-full mb-4 mx-auto"
+                        >
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Daniel: Beating Insomnia</h3>
+                        <p class="text-gray-500 italic mb-3 text-sm">Evening Routine</p>
+                        <p class="text-gray-600">Before: Suffering from insomnia. After: Using an evening relaxation routine, he now falls asleep <b>easier</b> and sleeps more <b>soundly</b>.</p>
+                    </div>
+
+                    <!-- Story 5: Li Wei (Focus on Present) -->
+                    <div class="story-card bg-white p-6 rounded-xl shadow-md border-t-4 border-teal-500">
+                         <img 
+                            src="https://placehold.co/100x100/ecfdf5/065f46?text=Clarity" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/100x100/ecfdf5/065f46?text=Clarity'"
+                            alt="A clear, calm landscape"
+                            class="w-12 h-12 object-cover rounded-full mb-4 mx-auto"
+                        >
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Li Wei: Reducing Worry</h3>
+                        <p class="text-gray-500 italic mb-3 text-sm">Present Moment Focus</p>
+                        <p class="text-gray-600">Before: Constant worrying about the future. After: Actively focusing on the present, improving her relationship with her family and increasing <b>clarity</b>.</p>
+                    </div>
+                </div>
+            </section>
+            
+             <!-- Key Takeaway -->
+            <section class="my-12 md:my-16 text-center bg-teal-600 p-8 rounded-xl text-white shadow-xl">
+                <h2 class="text-2xl md:text-3xl font-extrabold mb-4">Key Takeaway</h2>
+                <p class="text-teal-100 max-w-2xl mx-auto">
+                    Stress is a universal challenge, but so are the solutions. By incorporating these habits, you can cultivate greater calm, clarity, and long-term resilience.
+                </p>
+            </section>
+        </div>
+
+        <!-- Registration Form View -->
+        <div id="register-view" class="hidden">
+            <section class="my-12 md:my-16 bg-white p-6 md:p-10 rounded-xl shadow-2xl max-w-lg mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-gray-800 text-center">Start Your Personalized Journey</h2>
+                <p class="text-gray-600 mb-8 text-center">Please fill in these details to personalize your resilience program.</p>
+
+                <div class="space-y-6">
+                    <div>
+                        <label for="user-name" class="block text-sm font-medium text-gray-700">Your Full Name:</label>
+                        <input type="text" id="user-name" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500" placeholder="e.g., Alex Johnson">
+                    </div>
+                    <div>
+                        <label for="user-age" class="block text-sm font-medium text-gray-700">Your Age:</label>
+                        <input type="number" id="user-age" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500" placeholder="e.g., 35">
+                    </div>
+                    <div>
+                        <label for="user-location" class="block text-sm font-medium text-gray-700">Your Location (City/Country):</label>
+                        <input type="text" id="user-location" class="mt-1 block w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-teal-500 focus:border-teal-500" placeholder="e.g., New York, USA">
+                    </div>
+
+                    <button onclick="saveUserProfile()" class="w-full bg-teal-600 text-white font-bold py-3 px-4 rounded-lg shadow-lg hover:bg-teal-700 transition duration-300 transform hover:scale-[1.01]">
+                        Save Profile & Start Journey!
+                    </button>
+                    <p id="register-error" class="text-red-500 text-center text-sm hidden">Please fill in all fields (Name, Age, and Location).</p>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- Journey Page View (Accordion Layout) -->
+        <div id="journey-view" class="hidden">
+            <section class="my-12 md:my-16 bg-white p-4 md:p-8 rounded-xl shadow-2xl">
+                <h2 class="text-3xl font-bold mb-4 section-title text-gray-800"><span id="journey-greeting"></span>, Your 7-Day Resilience Journey!</h2>
+                <p class="text-gray-600 mb-8">Follow your daily guide below. Complete each <b>Task</b> and <b>Reward</b> sequentially to complete the day.</p>
+
+                <!-- Accordion Container -->
+                <div id="accordion-container" class="space-y-4">
+                    <!-- Days will be generated by JS -->
+                </div>
+                
+                <div id="completion-message" class="hidden text-center mt-12 p-8 bg-green-50 border-4 border-green-300 rounded-xl">
+                    <p class="text-4xl mb-4">🏆</p>
+                    <h3 class="text-2xl font-bold text-green-700">Congratulations, <span id="final-name-placeholder"></span>!</h3>
+                    <p class="text-lg text-gray-600 mt-3">You have successfully completed the entire 7-day journey to calm and resilience. Keep building these habits!</p>
+                    
+                    <!-- New Restart Option -->
+                    <div id="restart-options" class="mt-6 pt-4 border-t border-green-200">
+                        <p class="text-xl font-semibold text-gray-700 mb-4">Would you like to start the 7-day journey again?</p>
+                        <div class="flex justify-center space-x-4">
+                            <button onclick="startNewJourney()" class="bg-teal-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-teal-700 transition duration-300">
+                                Yes, Start Again
+                            </button>
+                            <button onclick="keepCompleted()" class="bg-gray-400 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-gray-500 transition duration-300">
+                                No, Keep Completed Status
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 text-center text-sm">
+        &copy; 2025 Anytime Reset & Resilience Toolkit. Designed for well-being.
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
+

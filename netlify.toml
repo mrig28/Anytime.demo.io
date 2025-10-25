@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+
+# If you use client-side routing, uncomment the redirects below:
+#[[redirects]]
+#  from = "/*"
+#  to = "/index.html"
+#  status = 200
